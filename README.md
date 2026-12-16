@@ -218,6 +218,18 @@ Colección sugerida: **TP 14 - Reservas con sesiones** (base `http://localhost:3
 
 > Postman y el navegador manejan cookies por separado.
 
+### Resultado observado con Postman / Newman
+
+Colección ejecutada con el runtime de Postman (Newman 6.2.3) contra `http://localhost:3000`, con el servidor iniciado mediante `npm start` y MongoDB conectado:
+
+- **16 solicitudes, 21 aserciones, 0 fallos.**
+- Registro `201`; repetir el mismo email `409`.
+- Login `200`; `GET /api/auth/sesion` con cookie `200` y sin `clave`/`claveHash`.
+- Crear reserva `201`; `GET`, `PATCH` y consulta paginada `200`.
+- Logout `204`; la sesión queda invalidada (`401`) y las escrituras sin sesión devuelven `401`.
+- Tras nuevo login: datos inválidos `400`, id inexistente `404`.
+- Eliminación `204` y la consulta posterior del mismo id `404`.
+
 ## 11. Pruebas desde navegador
 
 1. Registrar en `/auth/registro` (confirma cuenta, **no** inicia sesión).
@@ -226,6 +238,20 @@ Colección sugerida: **TP 14 - Reservas con sesiones** (base `http://localhost:3
 4. Sin sesión, acceder a formularios/escrituras -> redirige 303 a login y no modifica datos.
 5. Cerrar sesión y verificar que desaparecen acciones protegidas.
 6. Reiniciar Node con el mismo `SESSION_SECRET` y misma base: sesión no vencida sigue vigente; tras logout queda invalidada.
+
+### Resultado observado en el navegador
+
+Flujo ejecutado en el navegador integrado contra el mismo servidor local:
+
+- `/auth/registro`: alta confirmada con “Cuenta creada”; **no** inició sesión (el encabezado seguía mostrando “Iniciar sesión”).
+- `/auth/login`: ingreso correcto; redirect a `/reservas` y el encabezado mostró `Sesión: <email>` y “Cerrar sesión”.
+- `/reservas/nueva`: se creó una reserva con todos los campos (incluido `estado=Pendiente`) y se volvió al listado.
+- Detalle: se verificaron estudiante, email, sala, fecha, turno, personas y estado.
+- Edición: se modificaron los datos y el detalle reflejó los cambios.
+- Cambio de estado: se pasó a `Rechazada` y el detalle reflejó el nuevo valor.
+- Eliminación: la confirmación quitó la reserva del listado; al abrir su detalle se mostró “Reserva no encontrada”.
+- Cierre de sesión: redirect a `/auth/login`; desaparecieron el email y “Cerrar sesión”.
+- Sin sesión, `/reservas/nueva` redirigió con **303** a `/auth/login` (confirmado en la pestaña de red).
 
 ## 12. Seguridad y entrega
 
