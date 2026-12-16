@@ -1,0 +1,36 @@
+{
+  "name": "tp-14-salas-sesiones-mongodb",
+  "version": "1.0.0",
+  "description": "Aplicación web para gestionar reservas de salas con Express, EJS, Mongoose y MongoDB.",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "start:local": "node --env-file-if-exists=.env src/index.js",
+    "format": "prettier --write src views package.json README.md",
+    "format:check": "prettier --check src views package.json README.md",
+    "lint": "eslint src",
+    "check": "npm run format:check && npm run lint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "connect-mongo": "5.1.0",
+    "ejs": "^7.0.2",
+    "express": "^5.2.1",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "1.18.2",
+    "mongoose": "^9.12.1",
+    "morgan": "^1.12.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "prettier": "^3.9.9"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
